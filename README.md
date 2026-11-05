@@ -1,144 +1,96 @@
-<div align="center">
+# PlacementX
 
-# 🎓 PlacementX
+**Campus Placement Automation Platform**
 
-### Campus Placement Automation Platform
+*Digitizing the campus placement lifecycle, from student profiles to offer letters.*
 
-*Digitizing the entire campus placement lifecycle — from student profiles to offer letters.*
-
-Built as a capstone project for **NMIMS University**
-
-<br/>
+Built as a capstone project for **NMIMS University**. Forked from [YashChaudhari999/PlacementX](https://github.com/YashChaudhari999/PlacementX).
 
 ![Status](https://img.shields.io/badge/status-single--college%20pilot-orange?style=for-the-badge)
-![Web](https://img.shields.io/badge/web-deployed%20on%20Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![API](https://img.shields.io/badge/API-deployed%20on%20Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
-![Mobile](https://img.shields.io/badge/mobile-APK%20pending-yellow?style=for-the-badge&logo=expo&logoColor=white)
-
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind%20v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo%2054-000020?style=flat-square&logo=expo&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
 
-<br/>
-
-[**Features**](#-features) ·
-[**Architecture**](#-architecture) ·
-[**Workflows**](#-workflows) ·
-[**Data Model**](#-data-model) ·
-[**Getting Started**](#-getting-started) ·
-[**Deployment**](#-deployment) ·
-[**Status**](#-project-status)
-
-</div>
+**Live web app:** [placementx-ten.vercel.app](https://placementx-ten.vercel.app)
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [User Roles](#-user-roles)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Workflows](#-workflows)
-- [Data Model](#-data-model)
-- [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Scripts](#-scripts)
-- [API Overview](#-api-overview)
-- [Business Rules](#-business-rules)
-- [Deployment](#-deployment)
-- [Project Status](#-project-status)
-- [Known Limitations](#-known-limitations)
-- [Contributing](#-contributing)
+- [Overview](#overview)
+- [Features](#features)
+- [User Roles](#user-roles)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Workflows](#workflows)
+- [Data Model](#data-model)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Scripts](#scripts)
+- [API Overview](#api-overview)
+- [Business Rules](#business-rules)
+- [Deployment](#deployment)
+- [Project Status](#project-status)
+- [Known Limitations](#known-limitations)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
 
 ---
 
-## 🌟 Overview
+## Overview
 
-Campus placements at NMIMS were run on spreadsheets, email threads, and WhatsApp groups. **PlacementX** replaces that with one unified platform for the **Training & Placement Office (TPO)**, **students**, **coordinators**, and **recruiters**, on both web and mobile.
+Campus placements at NMIMS were run on spreadsheets, email threads and WhatsApp groups. **PlacementX** replaces that with one platform for the **Training & Placement Office (TPO)**, **students**, **coordinators** and **recruiters**, on web and mobile.
 
-<table>
-<tr>
-<td width="25%" align="center">
+| Audience | What they do in PlacementX |
+|----------|----------------------------|
+| **Students** | Build profiles, discover eligible drives, apply, and track every application |
+| **Placement cell (admin)** | Run drives, verify students, import data, and watch live analytics |
+| **Coordinators** | Manage students and verifications within their own department |
+| **Recruiters (HR)** | Submit drive details through a secure link, with no account needed |
 
-### 🧑‍🎓 Students
-Build profiles, discover eligible drives, apply, and track every application.
-
-</td>
-<td width="25%" align="center">
-
-### 🏛️ Placement Cell
-Run drives, verify students, import data, and watch live analytics.
-
-</td>
-<td width="25%" align="center">
-
-### 🧑‍🏫 Coordinators
-Manage students and verifications within their own department.
-
-</td>
-<td width="25%" align="center">
-
-### 🤝 Recruiters
-Submit drive details through a secure link, with no account needed.
-
-</td>
-</tr>
-</table>
-
-### The placement lifecycle at a glance
+### Placement lifecycle at a glance
 
 ```mermaid
 flowchart LR
-    A["📥 Import<br/>students"] --> B["👤 Profile<br/>& verify"]
-    B --> C["🏢 Create<br/>drive"]
-    C --> D["✅ Eligibility<br/>check"]
-    D --> E["📝 Apply"]
-    E --> F["🎯 Selection<br/>rounds"]
-    F --> G["📄 Offer<br/>letters"]
-    G --> H["📊 Analytics<br/>& reports"]
-
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style C fill:#fef3c7,stroke:#d97706,color:#78350f
-    style D fill:#fef3c7,stroke:#d97706,color:#78350f
-    style E fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style F fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style G fill:#fce7f3,stroke:#db2777,color:#831843
-    style H fill:#fce7f3,stroke:#db2777,color:#831843
+    A["Import<br/>students"] --> B["Profile<br/>& verify"]
+    B --> C["Create<br/>drive"]
+    C --> D["Eligibility<br/>check"]
+    D --> E["Apply"]
+    E --> F["Selection<br/>rounds"]
+    F --> G["Offer<br/>letters"]
+    G --> H["Analytics<br/>& reports"]
 ```
 
-> **⚠️ Status:** Single-college production pilot. Web is live on Vercel and the API on Render. Mobile source is complete and bundle-verified, but APK/device QA is pending. See [Project Status](#-project-status) and [Known Limitations](#-known-limitations).
+> **Status:** Single-college production pilot. According to the project maintainers, the web app is deployed on Vercel and the API on Render. The mobile source is complete and bundle-verified, but APK and device QA are pending. See [Project Status](#project-status) and [Known Limitations](#known-limitations).
+
+> **Note on AI/ML:** Earlier versions included AI/ML features (success prediction, placement forecasting, resume parsing, embeddings, AI admin analytics) and a Python `ml-service`. These were **removed** to simplify the architecture. See [`ML_REMOVAL_REPORT.md`](ML_REMOVAL_REPORT.md).
 
 ---
 
-## ✨ Features
+## Features
 
-| | Area | Highlights |
-|---|------|-----------|
-| 🧑‍🎓 | **Student portal** | Unified login · multi-step profile · semester-wise marks · separate 10th/12th/Degree PDF uploads · drive discovery · application tracking · interview calendar · 13-panel settings |
-| 🏛️ | **Placement cell** | Drive wizard · eligibility engine · Excel/CSV bulk import · account provisioning · profile verification · update-request review · calendar · notification broadcasts |
-| 📊 | **Analytics & reports** | Placement overview · department breakdown · year-over-year comparison · package analysis · company stats · application funnel · exportable Excel reports |
-| 🤝 | **HR portal** | Token-based wizard · auto-saved drafts · approve / reject / request-changes workflow · public recruiter event view |
-| 🔔 | **Notifications** | In-app · Firebase push (FCM) · Socket.io real-time · BullMQ queue · templates · scheduling |
-| 🔐 | **Security** | Database-owned roles · 15-min JWTs · OTP password reset (HMAC, timing-safe) · rate limiting · private report storage |
-| 🎨 | **Experience** | Light/dark theme · compact mode · responsive layouts · global loader · reduced-motion support |
-| 🩺 | **Operations** | `/health` and `/health/ready` probes · graceful shutdown · CI with Prisma generation |
+| Area | Highlights |
+|------|------------|
+| **Student portal** | Unified login, multi-step profile, semester-wise marks, separate 10th/12th/Degree PDF uploads, drive discovery, application tracking, interview calendar, 13-panel settings |
+| **Placement cell** | Drive wizard, eligibility engine, Excel/CSV bulk import, account provisioning, profile verification, update-request review, calendar, notification broadcasts |
+| **Analytics & reports** | Placement overview, department breakdown, year-over-year comparison, package analysis, company stats, application funnel, exportable Excel reports |
+| **HR portal** | Token-based wizard, auto-saved drafts, approve / reject / request-changes workflow, public recruiter event view |
+| **Notifications** | In-app, Firebase push (FCM), Socket.io real-time, BullMQ queue, templates, scheduling |
+| **Security** | Database-owned roles, 15-minute JWTs, OTP password reset (HMAC, timing-safe), rate limiting, private report storage |
+| **Experience** | Light/dark theme, compact mode, responsive layouts, global loader, reduced-motion support |
+| **Operations** | `/health` and `/health/ready` probes, graceful shutdown, CI with Prisma generation |
 
 <details>
-<summary><b>🧑‍🎓 Student settings — all 13 panels</b></summary>
-
-<br/>
+<summary><strong>Student settings: all 13 panels</strong></summary>
 
 | Panel | Panel | Panel |
 |-------|-------|-------|
@@ -149,26 +101,17 @@ flowchart LR
 
 </details>
 
-<details>
-<summary><b>🚫 Removed features</b></summary>
-
-<br/>
-
-The earlier AI/ML features (success prediction, placement forecasting, resume parsing, embeddings, AI admin analytics) and the Python `ml-service` were **removed** to streamline the architecture.
-
-</details>
-
 ---
 
-## 👥 User Roles
+## User Roles
 
 | Role | Authentication | Access scope |
 |------|----------------|--------------|
-| 🧑‍🎓 **STUDENT** | Firebase credential → API JWT | `/student/*` |
-| 🏛️ **SUPER_ADMIN** | Firebase credential → API JWT | `/admin/*` (institution-wide) |
-| 🧑‍🏫 **COORDINATOR** | Firebase credential → API JWT | Limited `/admin/*` (own department) |
-| 🤝 **HR / Recruiter** | Invitation token (no account) | `/hr-drive/:token` |
-| 👤 **Guest** | None | `/login` and public pages |
+| **STUDENT** | Firebase credential → API JWT | `/student/*` |
+| **SUPER_ADMIN** | Firebase credential → API JWT | `/admin/*` (institution-wide) |
+| **COORDINATOR** | Firebase credential → API JWT | Limited `/admin/*` (own department) |
+| **HR / Recruiter** | Invitation token (no account) | `/hr-drive/:token` |
+| **Guest** | None | `/login` and public pages |
 
 ```mermaid
 flowchart TD
@@ -179,112 +122,52 @@ flowchart TD
     R -- "STUDENT" --> S["/student/*"]
     R -- "SUPER_ADMIN" --> A["/admin/*<br/>full access"]
     R -- "COORDINATOR" --> C["/admin/students/*<br/>department-scoped"]
-
-    style PUB fill:#f3f4f6,stroke:#6b7280
-    style HRP fill:#fef3c7,stroke:#d97706
-    style S fill:#dcfce7,stroke:#16a34a
-    style A fill:#fee2e2,stroke:#dc2626
-    style C fill:#e0f2fe,stroke:#0284c7
 ```
 
 <details>
-<summary><b>Permission matrix</b></summary>
-
-<br/>
+<summary><strong>Permission matrix</strong></summary>
 
 | Capability | Student | Coordinator | Super Admin | HR |
-|------------|:------:|:-----------:|:-----------:|:--:|
-| Own profile and applications | ✅ | ❌ | ❌ | ❌ |
-| Apply to drives | ✅ | ❌ | ❌ | ❌ |
-| Manage students (own department) | ❌ | ✅ | ✅ | ❌ |
-| Verify profiles / update requests | ❌ | ✅ | ✅ | ❌ |
-| Drive administration | ❌ | ❌ | ✅ | ❌ |
-| Bulk import and provisioning | ❌ | ❌ | ✅ | ❌ |
-| Analytics and reports | ❌ | ❌ | ✅ | ❌ |
-| Broadcasts and calendar | ❌ | ❌ | ✅ | ❌ |
-| Coordinator management and settings | ❌ | ❌ | ✅ | ❌ |
-| Submit drive details via link | ❌ | ❌ | ❌ | ✅ |
+|------------|:-------:|:-----------:|:-----------:|:--:|
+| Own profile and applications | Yes | No | No | No |
+| Apply to drives | Yes | No | No | No |
+| Manage students (own department) | No | Yes | Yes | No |
+| Verify profiles / update requests | No | Yes | Yes | No |
+| Drive administration | No | No | Yes | No |
+| Bulk import and provisioning | No | No | Yes | No |
+| Analytics and reports | No | No | Yes | No |
+| Broadcasts and calendar | No | No | Yes | No |
+| Coordinator management and settings | No | No | Yes | No |
+| Submit drive details via link | No | No | No | Yes |
 
 </details>
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
-<table>
-<tr>
-<td valign="top" width="33%">
-
-### 🌐 Web
-`apps/web`
-
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS v4
-- shadcn/ui
-- Zustand
-- TanStack Query
-- React Router v7
-- React Hook Form + Zod
-- Recharts · FullCalendar
-- Framer Motion
-- Socket.io Client
-- Firebase SDK
-
-</td>
-<td valign="top" width="33%">
-
-### 📱 Mobile
-`apps/mobile`
-
-- React Native (Expo 54)
-- TypeScript
-- React Navigation
-- Zustand
-- TanStack Query
-- expo-notifications
-- expo-secure-store
-- Socket.io Client
-- Firebase SDK
-
-</td>
-<td valign="top" width="33%">
-
-### ⚙️ API
-`apps/api`
-
-- Node.js ≥ 20 + Express
-- TypeScript
-- Prisma + PostgreSQL
-- Firebase Admin
-- JWT
-- BullMQ + Redis
-- Socket.io
-- Zod · ExcelJS
-- Nodemailer (SMTP / Brevo)
-- Supabase Storage
-
-</td>
-</tr>
-</table>
-
-**Infrastructure:** Vercel · Render (Singapore) · Supabase · Firebase · Brevo · GitHub Actions · Docker Compose (local PostgreSQL)
+| Layer | Location | Technologies |
+|-------|----------|--------------|
+| **Web** | `apps/web` | React 18, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, Zustand, TanStack Query, React Router v7, React Hook Form + Zod, Recharts, FullCalendar, Framer Motion, Socket.io Client, Firebase SDK |
+| **Mobile** | `apps/mobile` | React Native (Expo 54), TypeScript, React Navigation, Zustand, TanStack Query, expo-notifications, expo-secure-store, Socket.io Client, Firebase SDK |
+| **API** | `apps/api` | Node.js ≥ 20, Express, TypeScript, Prisma, PostgreSQL, Firebase Admin, JWT, BullMQ + Redis, Socket.io, Zod, ExcelJS, Nodemailer (SMTP / Brevo), Supabase Storage |
+| **Infrastructure** | n/a | Vercel, Render (Singapore), Supabase, Firebase, Brevo, GitHub Actions, Docker Compose (local PostgreSQL) |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### System architecture
 
 ```mermaid
 flowchart TB
-    subgraph Clients["🖥️ Clients"]
+    subgraph Clients["Clients"]
         Web["React Web App<br/>Vite · port 5173"]
         Mobile["React Native App<br/>Expo"]
         HR["HR Portal<br/>token-based"]
     end
 
-    subgraph Backend["⚙️ Backend · Express API · port 5000"]
+    subgraph Backend["Backend · Express API · port 5000"]
         MW["Middleware<br/>JWT auth · authorize · rate limit"]
         CTRL["Controllers"]
         SVC["Services<br/>eligibility · notifications · email · reports"]
@@ -292,12 +175,12 @@ flowchart TB
         BQ["BullMQ workers"]
     end
 
-    subgraph Data["🗄️ Data and external services"]
+    subgraph Data["Data and external services"]
         PG[("PostgreSQL<br/>Supabase")]
         FB["Firebase<br/>Auth · Storage · FCM"]
         RD[("Redis<br/>Valkey 8")]
         SB["Supabase Storage<br/>private reports bucket"]
-        SMTP["Brevo SMTP"]
+        SMTP["Brevo email"]
     end
 
     Web -->|"REST + WebSocket"| MW
@@ -313,33 +196,12 @@ flowchart TB
     BQ -->|"push"| FB
     SIO -.->|"live events"| Web
     SIO -.->|"live events"| Mobile
-
-    style Clients fill:#eff6ff,stroke:#3b82f6
-    style Backend fill:#fefce8,stroke:#eab308
-    style Data fill:#f0fdf4,stroke:#22c55e
 ```
 
 The API follows a layered pattern:
 
-```
+```text
 Routes → Middleware (Auth + Authorization) → Controllers → Services → Prisma → PostgreSQL
-```
-
-### Request data flow
-
-```mermaid
-flowchart LR
-    UI["React component"] --> F["React Hook Form<br/>+ Zod schema"]
-    F --> Q["TanStack Query<br/>cache · loading · errors"]
-    Q --> AX["Axios service"]
-    AX --> API["Express route"]
-    API --> AUTH["JWT auth +<br/>role authorize"]
-    AUTH --> C["Controller"]
-    C --> S["Service"]
-    S --> P["Prisma"]
-    P --> DB[("PostgreSQL")]
-    S -.-> E1["Socket.io event"]
-    S -.-> E2["BullMQ job → FCM push"]
 ```
 
 ### Authentication
@@ -373,7 +235,7 @@ sequenceDiagram
     end
 ```
 
-Login **fails closed**: if verification fails, there is no offline or client-selected role fallback. Demo accounts in `DEMO_EMAIL_ALLOWLIST` may sign in without Firebase email verification.
+Login **fails closed**. If verification fails, there is no offline or client-selected role fallback. Accounts in `DEMO_EMAIL_ALLOWLIST` may sign in without Firebase email verification **in development only**. According to `.env.example`, production always ignores this exception.
 
 ### Notification pipeline
 
@@ -395,7 +257,7 @@ flowchart LR
 
 ---
 
-## 🔄 Workflows
+## Workflows
 
 ### Student onboarding
 
@@ -410,15 +272,12 @@ flowchart TD
     G --> H["Student completes multi-step profile"]
     H --> I["Submit for verification"]
     I --> J{"Admin review"}
-    J -- "Verified" --> K["Profile locked 🔒"]
+    J -- "Verified" --> K["Profile locked"]
     J -- "Rejected" --> H
     K --> L["Changes need an update request"]
     L --> M{"Admin approves?"}
     M -- "Yes" --> H
     M -- "No" --> K
-
-    style K fill:#dcfce7,stroke:#16a34a
-    style G fill:#fef3c7,stroke:#d97706
 ```
 
 ### Profile status
@@ -459,9 +318,9 @@ stateDiagram-v2
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as 🏛️ Admin
+    actor Admin as Admin
     participant API as API
-    actor HR as 🤝 HR / Recruiter
+    actor HR as HR / Recruiter
     participant S as Students
 
     Admin->>API: POST /hr/generate (drive, HR email)
@@ -503,13 +362,6 @@ flowchart TD
     D3 -- "Yes" --> D4{"Live offer<br/>limit OK?"}
     D4 -- "No" --> X5["Rejected: offer limit"]
     D4 -- "Yes" --> OK["Commit application<br/>with eligibility snapshot"]
-
-    style OK fill:#dcfce7,stroke:#16a34a
-    style X fill:#fee2e2,stroke:#dc2626
-    style X2 fill:#fee2e2,stroke:#dc2626
-    style X3 fill:#fee2e2,stroke:#dc2626
-    style X4 fill:#fee2e2,stroke:#dc2626
-    style X5 fill:#fee2e2,stroke:#dc2626
 ```
 
 ### Application status
@@ -529,35 +381,7 @@ stateDiagram-v2
 
 ### OTP password reset
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant W as Web
-    participant A as API
-    participant DB as PostgreSQL
-    participant M as Brevo SMTP
-    participant FB as Firebase Auth
-
-    U->>W: Open /forgot-password and enter email
-    W->>A: POST /auth/password-reset/request
-    A->>A: Generate 6-digit OTP and HMAC-hash it
-    A->>DB: Store challenge (expires in 5 min)
-    A->>M: Send OTP email
-    M-->>U: OTP delivered
-
-    U->>W: Enter OTP
-    W->>A: POST /auth/password-reset/verify
-    A->>DB: Load challenge
-    A->>A: Timing-safe compare (max 5 attempts)
-    A-->>W: Single-use resetGrant (10 min)
-
-    U->>W: Choose new password
-    W->>A: POST /auth/password-reset/confirm
-    A->>DB: Update password and invalidate all challenges
-    A->>FB: Update Firebase Auth password
-    A-->>W: Success
-```
+Flow: `POST /auth/password-reset/request` → `POST /auth/password-reset/verify` (returns a single-use reset grant) → `POST /auth/password-reset/confirm` (updates the database password and the Firebase Auth password).
 
 | Safeguard | Value |
 |-----------|-------|
@@ -565,14 +389,14 @@ sequenceDiagram
 | Reset grant lifetime | 10 minutes, single use |
 | Resend cooldown | 60 seconds |
 | Max failed attempts | 5 per challenge |
-| Storage | HMAC-SHA-256 hash with `PASSWORD_RESET_SECRET` |
+| Storage | HMAC-SHA-256 hash keyed with `PASSWORD_RESET_SECRET` |
 | Comparison | Constant-time |
 
 ---
 
-## 🗄️ Data Model
+## Data Model
 
-Schema source of truth: [`apps/api/prisma/schema.prisma`](apps/api/prisma/schema.prisma)
+Schema source of truth: [`apps/api/prisma/schema.prisma`](https://github.com/kunalkhaire302/PlacementX/blob/main/apps/api/prisma/schema.prisma)
 
 ### Core entities
 
@@ -601,66 +425,12 @@ erDiagram
     DRIVE_APPLICATION ||--o| OFFER_LETTER : yields
     DRIVE_APPLICATION ||--o{ APPLICATION_ROUND_RESULT : scored_in
     SELECTION_ROUND ||--o{ APPLICATION_ROUND_RESULT : produces
-
-    USER {
-        string id PK
-        string email
-        string role
-        string firebaseUid
-        boolean mustChangePassword
-    }
-    STUDENT_PROFILE {
-        string id PK
-        string userId FK
-        float cgpa
-        string branch
-        string profileStatus
-        boolean isProfileComplete
-    }
-    COORDINATOR_PROFILE {
-        string id PK
-        string userId FK
-        string department
-    }
-    COMPANY {
-        string id PK
-        string name
-        string industry
-        string hrEmail
-    }
-    PLACEMENT_DRIVE {
-        string id PK
-        string companyId FK
-        string status
-        string jobRole
-    }
-    DRIVE_APPLICATION {
-        string id PK
-        string driveId FK
-        string studentId FK
-        string status
-        json eligibilitySnapshot
-    }
-    OFFER_LETTER {
-        string id PK
-        string applicationId FK
-        string offerStatus
-    }
-    PASSWORD_RESET_CHALLENGE {
-        string id PK
-        string userId FK
-        string otpHash
-        string status
-        int failedAttempts
-    }
 ```
 
-> `DriveApplication` has a unique constraint on `(driveId, studentId)`, so a student can apply to a drive only once.
+`DriveApplication` has a unique constraint on `(driveId, studentId)`, so a student can apply to a drive only once.
 
 <details>
-<summary><b>📚 Full entity catalogue</b></summary>
-
-<br/>
+<summary><strong>Full entity catalogue</strong></summary>
 
 | Group | Entities |
 |-------|----------|
@@ -674,34 +444,43 @@ erDiagram
 
 </details>
 
+Additional database documentation: [`database_architecture.md`](database_architecture.md), [`database_scheme.md`](database_scheme.md), [`excel_schema.json`](excel_schema.json).
+
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
-```
+```text
 PlacementX/
+├── .github/workflows/        CI workflows
 ├── apps/
-│   ├── api/                  ⚙️  Express + Prisma backend
-│   │   ├── prisma/           │   schema.prisma + migrations
-│   │   └── src/              │   config · controllers · middlewares · routes
-│   │                         │   services · socket · utils
-│   ├── web/                  🌐  React (Vite) web app
-│   │   └── src/features/     │   admin · auth · hr-portal · notifications · public · student
-│   └── mobile/               📱  React Native (Expo) app
-├── packages/                 📦  Shared workspace packages
-│                                 types · ui · utils · validation · firebase · config ...
-├── Student_data/             📊  Excel files for student import
-├── docs/                     📚  Audits, deployment notes, mobile docs
-├── docker-compose.yml        🐳  Local PostgreSQL
-├── .env.example              🔑  Environment template
-├── ARCHITECTURE.md           🏗️  System architecture notes
+│   ├── api/                  Express + Prisma backend
+│   │   ├── prisma/           schema.prisma + migrations
+│   │   └── src/              config, controllers, middlewares, routes, services, socket, utils
+│   ├── web/                  React (Vite) web app
+│   │   └── src/features/     admin, auth, hr-portal, notifications, public, student
+│   └── mobile/               React Native (Expo) app
+├── packages/                 Shared workspace packages (types, ui, utils, validation, firebase, config, ...)
+├── Student_data/             Excel files for student import
+├── docs/                     Audits, deployment notes, mobile docs
+├── scripts/                  Utility scripts (e.g. security-audit.mjs)
+├── supabase/                 Supabase configuration
+├── All Prompts/              Prompt files
+├── docker-compose.yml        Local PostgreSQL
+├── .env.example              Environment template
+├── database.rules.json       Firebase database rules
+├── storage.rules             Firebase storage rules
+├── run.bat / run.sh          Convenience launchers (Windows / Unix)
+├── ARCHITECTURE.md           System architecture notes
+├── CAPSTONE_DELIVERABLES.md  Capstone deliverables
+├── ML_REMOVAL_REPORT.md      Report on the removed AI/ML features
+├── project_context.md        Project context and change log
+├── SECURITY.md               Security policy
 └── package.json              npm workspaces root
 ```
 
 <details>
-<summary><b>⚠️ Files to modify with care</b></summary>
-
-<br/>
+<summary><strong>Files to modify with care</strong></summary>
 
 | File | Why |
 |------|-----|
@@ -715,42 +494,27 @@ PlacementX/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 | Requirement | Notes |
 |-------------|-------|
 | Node.js ≥ 20, npm ≥ 10 | Required |
-| Firebase project | Auth, Storage, and FCM enabled |
+| Firebase project | Auth, Storage and FCM enabled |
 | Supabase project | Or a local PostgreSQL instance |
 | Docker | Optional, for local PostgreSQL |
-| Redis | Optional locally, required for production queues |
+| Redis | Optional locally (`REDIS_REQUIRED=false` by default), required for production queues |
 
-### Setup flow
-
-```mermaid
-flowchart LR
-    A["git clone"] --> B["npm install"]
-    B --> C["cp .env.example<br/>.env.local"]
-    C --> D["Start PostgreSQL<br/>Docker or Supabase"]
-    D --> E["prisma db push<br/>dev only"]
-    E --> F["npm run db:seed"]
-    F --> G["npm run dev"]
-    G --> H(["🌐 localhost:5173<br/>⚙️ localhost:5000"])
-
-    style H fill:#dcfce7,stroke:#16a34a
-```
-
-### Commands
+### Installation and run
 
 ```bash
 # 1. Clone and install
-git clone <repository-url>
+git clone https://github.com/kunalkhaire302/PlacementX.git
 cd PlacementX
 npm install
 
-# 2. Configure environment (fill in Firebase, Supabase, JWT, password-reset secrets)
+# 2. Configure environment (fill in Firebase, Supabase, JWT and password-reset secrets)
 cp .env.example .env.local
 
 # 3. Database
@@ -761,12 +525,13 @@ npx prisma db push              # disposable dev databases only
 npm run db:seed                 # seeds an admin and a test student
 cd ../..
 
-# 4. Run API (5000) + Web (5173)
+# 4. Run API (port 5000) + Web (port 5173)
 npm run dev
 ```
 
+Run apps individually:
+
 ```bash
-# Run apps individually
 npm run dev --workspace=@placementx/api
 npm run dev --workspace=@placementx/web
 
@@ -774,34 +539,37 @@ npm run dev --workspace=@placementx/web
 cd apps/mobile && npm start
 ```
 
-> On Windows use `run.bat`; on Unix use `run.sh`.
->
-> 🔑 Seed credentials live in `apps/api/src/seed.ts` and `login_credentials.md`. They are for **local development only**. Never use them in production. For persistent or deployed databases, use committed migrations (`npm run db:migrate:deploy`) instead of `db push`.
+- On Windows, use `run.bat`. On Unix, use `run.sh`.
+- Seed credentials are defined in the seed script (`apps/api/src/seed.ts`) and are for **local development only**. Never use them in production.
+- For persistent or deployed databases, use committed migrations (`npm run db:migrate:deploy`) instead of `db push`.
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 Copy `.env.example` to `.env.local` (gitignored). **Never commit real secrets.**
 
 | Group | Variables |
 |-------|-----------|
-| 🗄️ **Database** | `DATABASE_URL` · `DIRECT_URL` |
-| 🔥 **Firebase (client)** | `VITE_FIREBASE_API_KEY` · `VITE_FIREBASE_AUTH_DOMAIN` · `VITE_FIREBASE_PROJECT_ID` · `VITE_FIREBASE_STORAGE_BUCKET` · `VITE_FIREBASE_MESSAGING_SENDER_ID` · `VITE_FIREBASE_APP_ID` |
-| 🔥 **Firebase (server)** | `FIREBASE_WEB_API_KEY` · `FIREBASE_DATABASE_URL` |
-| 🔑 **Auth** | `JWT_SECRET` · `JWT_ACCESS_EXPIRES_IN` (default `15m`) · `JWT_ISSUER` · `JWT_AUDIENCE` · `PASSWORD_RESET_SECRET` (≥ 32 chars) |
-| ✉️ **Email** | `SMTP_HOST` · `SMTP_PORT` · `SMTP_USER` · `SMTP_PASSWORD` · `EMAIL_FROM` · `EMAIL_FROM_NAME` |
-| 📮 **Queues** | `REDIS_URL` · `REDIS_REQUIRED` (default `false`) |
-| 🪣 **Storage** | `SUPABASE_SERVICE_ROLE_KEY` · `SUPABASE_STORAGE_BUCKET` · `SUPABASE_REPORTS_BUCKET` |
-| 🛡️ **Access control** | `DEMO_EMAIL_ALLOWLIST` · `OFFICIAL_STUDENT_EMAIL_DOMAINS` · `CORS_ORIGINS` · `TRUST_PROXY` |
-| 🚦 **Rate limiting** | `AUTH_RATE_LIMIT_WINDOW_MS` (default 15 min) · `AUTH_RATE_LIMIT_MAX` (default 10) |
-| 🌍 **General** | `FRONTEND_URL` · `PORT` (default `5000`) |
+| **Database** | `DATABASE_URL`, `DIRECT_URL` |
+| **Supabase** | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` (template: `student-documents`), `SUPABASE_REPORTS_BUCKET` (template: `generated-reports`) |
+| **Firebase (client)** | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_DATABASE_URL`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID` |
+| **Firebase (server)** | `FIREBASE_WEB_API_KEY`, `FIREBASE_DATABASE_URL`, optional `FIREBASE_SERVICE_ACCOUNT_PATH` / `FIREBASE_SERVICE_ACCOUNT_KEY` (workload identity or application-default credentials preferred in production) |
+| **Auth** | `JWT_SECRET`, `JWT_ACCESS_EXPIRES_IN` (`15m`), `JWT_ISSUER` (`placementx-api`), `JWT_AUDIENCE` (`placementx-clients`), `PASSWORD_RESET_SECRET` (at least 32 random characters) |
+| **Email** | `BREVO_API_KEY` (Brevo HTTPS API preferred), SMTP fallback: `SMTP_HOST`, `SMTP_PORT` (`587`), `SMTP_USER`, `SMTP_PASSWORD`; plus `EMAIL_FROM`, `EMAIL_FROM_NAME`, `EMAIL_LOGO_URL` |
+| **Queues** | `REDIS_URL`, `REDIS_REQUIRED` (`false`), optional `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` |
+| **Local Docker** | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` |
+| **Access control** | `DEMO_EMAIL_ALLOWLIST` (development only), `OFFICIAL_STUDENT_EMAIL_DOMAINS` (comma-separated college domains for the importer), `CORS_ORIGINS`, `TRUST_PROXY` |
+| **Rate limiting** | `AUTH_RATE_LIMIT_WINDOW_MS` (`900000`), `AUTH_RATE_LIMIT_MAX` (`10`) |
+| **Application** | `VITE_APP_NAME`, `VITE_APP_ENV`, `NODE_ENV`, `PORT` (`5000`), `FRONTEND_URL` |
+| **Admin seeding** | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_VERIFY_ADMIN_EMAIL` (commented out in the template; for trusted one-time provisioning only) |
+| **Mobile** | `EXPO_PUBLIC_API_URL` (required for standalone builds) |
 
-Standalone mobile builds require an explicit `EXPO_PUBLIC_API_URL`.
+Firebase browser values are public identifiers, not authorization secrets. Restrict the API key to the intended Firebase APIs and app identifiers.
 
 ---
 
-## 🛠️ Scripts
+## Scripts
 
 | Command | Scope | Description |
 |---------|-------|-------------|
@@ -809,8 +577,9 @@ Standalone mobile builds require an explicit `EXPO_PUBLIC_API_URL`.
 | `npm run build` | Root | Build all workspaces |
 | `npm run lint` | Root | Lint all workspaces |
 | `npm run type-check` | Root | TypeScript checks |
-| `npm run format` / `format:check` | Root | Prettier |
+| `npm run format` / `npm run format:check` | Root | Prettier write / check |
 | `npm run seed` | Root | Seed the database |
+| `npm run security:scan` | Root | Run `scripts/security-audit.mjs --history` |
 | `npm run db:push` | `apps/api` | Dev-only schema sync |
 | `npm run db:migrate:deploy` | `apps/api` | Apply committed migrations |
 | `npm run db:migrate:status` | `apps/api` | Inspect migration state |
@@ -819,28 +588,9 @@ Standalone mobile builds require an explicit `EXPO_PUBLIC_API_URL`.
 
 ---
 
-## 🔌 API Overview
+## API Overview
 
-**Base URL:** `http://localhost:5000/api` · **Auth:** `Authorization: Bearer <JWT>`
-
-```mermaid
-flowchart LR
-    API(("/api")) --> AUTH["/auth"]
-    API --> ADMIN["/admin"]
-    API --> HRR["/hr"]
-    API --> REC["/recruiter"]
-    API --> STU["/student"]
-    API --> NOT["/notifications"]
-    API --> PUB["/public"]
-
-    ADMIN --> DR["/drives"]
-    ADMIN --> AN["/analytics"]
-    ADMIN --> RP["/reports"]
-    ADMIN --> ST["/settings"]
-    STU --> SS["/settings"]
-
-    H["/health"] --- HR2["/health/ready"]
-```
+**Base URL (local):** `http://localhost:5000/api` · **Auth:** `Authorization: Bearer <JWT>`
 
 | Prefix | Description | Auth |
 |--------|-------------|------|
@@ -856,155 +606,121 @@ flowchart LR
 | `/api/student/settings` | Preferences, privacy, devices, support, deactivation, data export | Student |
 | `/api/notifications` | Notifications, preferences, devices, broadcast, scheduling | JWT |
 | `/api/public` | Public placement stats | None |
-| `/health` · `/health/ready` | Liveness and readiness probes | None |
+| `/health`, `/health/ready` | Liveness and readiness probes | None |
 
-<details>
-<summary><b>Health endpoints</b></summary>
-
-<br/>
+**Health endpoints**
 
 | Endpoint | Success | Failure | Checks |
 |----------|---------|---------|--------|
 | `GET /health` | `200 {"status":"ok"}` | n/a | Express process only |
 | `GET /health/ready` | `200 {"status":"ready"}` | `503 {"status":"not_ready"}` | Redis PING with a 2 s timeout |
 
-Neither endpoint exposes credentials, internal addresses, or stack traces.
-
-</details>
+Neither endpoint exposes credentials, internal addresses or stack traces.
 
 ---
 
-## 📜 Business Rules
+## Business Rules
 
 > These rules must not be broken accidentally during development.
 
 | # | Rule | Detail |
 |---|------|--------|
-| 1 | 🔒 **Profile lock** | Verified profiles are read-only; changes go through a `ProfileUpdateRequest` |
-| 2 | ✅ **Eligibility** | Min CGPA · allowed branches · current and total backlogs · year gap · semester · passing year · gender · required resume/portfolio/GitHub/LinkedIn |
-| 3 | 1️⃣ **Unique application** | One application per student per drive |
-| 4 | ⚛️ **Safe concurrency** | Applications use a serializable transaction (duplicate, capacity, limit, and offer rechecks) |
-| 5 | 🔑 **Forced password change** | Provisioned accounts must change password on first login |
-| 6 | ⏳ **HR link expiry** | Enforced in every drive state |
-| 7 | 🛡️ **Role access** | `SUPER_ADMIN` is institution-wide; `COORDINATOR` is department-scoped |
-| 8 | 🎯 **Offer limits** | Multiple offers disallowed; applications per student capped (default 5) via settings |
+| 1 | **Profile lock** | Verified profiles are read-only; changes go through a `ProfileUpdateRequest` |
+| 2 | **Eligibility** | Min CGPA, allowed branches, current and total backlogs, year gap, semester, passing year, gender, required resume/portfolio/GitHub/LinkedIn |
+| 3 | **Unique application** | One application per student per drive |
+| 4 | **Safe concurrency** | Applications use a serializable transaction (duplicate, capacity, limit and offer rechecks) |
+| 5 | **Forced password change** | Provisioned accounts must change password on first login |
+| 6 | **HR link expiry** | Enforced in every drive state |
+| 7 | **Role access** | `SUPER_ADMIN` is institution-wide; `COORDINATOR` is department-scoped |
+| 8 | **Offer limits** | Multiple offers disallowed; applications per student capped (default 5) via settings |
 
 ---
 
-## ☁️ Deployment
+## Deployment
+
+The deployment details below are as documented by the project maintainers.
 
 ```mermaid
 flowchart LR
-    DEV["👩‍💻 Developer"] -->|"git push main"| GH["GitHub"]
+    DEV["Developer"] -->|"git push main"| GH["GitHub"]
     GH --> CI["GitHub Actions<br/>Prisma generate · lint · type-check · tests"]
-    CI -->|"auto-deploy"| VC["▲ Vercel<br/>Web app · SPA routing"]
+    CI -->|"auto-deploy"| VC["Vercel<br/>Web app · SPA routing"]
     CI -->|"auto-deploy"| RN["Render · Singapore<br/>Express API"]
 
     RN --> KV[("Render Key Value<br/>Valkey 8")]
     RN --> SP[("Supabase<br/>PostgreSQL + Storage")]
     RN --> FBS["Firebase<br/>Auth · FCM"]
-    RN --> BR["Brevo<br/>SMTP"]
+    RN --> BR["Brevo<br/>Email"]
     VC -->|"HTTPS"| RN
-
-    USER["🧑‍🎓 Users"] --> VC
-
-    style VC fill:#f3f4f6,stroke:#111827
-    style RN fill:#d1fae5,stroke:#059669
+    USER["Users"] --> VC
 ```
 
 | Service | Platform | Notes |
 |---------|----------|-------|
-| 🌐 Web | Vercel | `apps/web/vercel.json` SPA routing, auto-deploys from `main` |
-| ⚙️ API | Render (Singapore) | Free tier, auto-deploys from `main` |
-| 📮 Redis | Render Key Value | Valkey 8, private network |
-| 🗄️ Database | Supabase | PostgreSQL via Prisma |
-| 🔥 Auth / FCM | Firebase | Google Cloud |
-| ✉️ Email | Brevo | SMTP via Nodemailer |
+| Web | Vercel | `apps/web/vercel.json` SPA routing, auto-deploys from `main` |
+| API | Render (Singapore) | Free tier, auto-deploys from `main` |
+| Redis | Render Key Value | Valkey 8, private network |
+| Database | Supabase | PostgreSQL via Prisma |
+| Auth / FCM | Firebase | Google Cloud |
+| Email | Brevo | HTTPS API with SMTP fallback (Nodemailer) |
 
 ### Release checklist
 
-- [ ] Provision PostgreSQL/Supabase, Redis, Firebase, and API/web runtimes
-- [ ] Create a **private** Supabase bucket named `generated-reports`
-- [ ] Set production secrets: `JWT_SECRET`, `PASSWORD_RESET_SECRET`, Firebase Admin credentials, Redis, Supabase, SMTP
-- [ ] New database: run `npm run db:migrate:deploy`
-- [ ] Existing `db push` database: back up, verify it matches the baseline, then mark `20260919000000_baseline` as applied with `prisma migrate resolve`. **Never run the baseline SQL on a populated database.**
-- [ ] Verify `/health` and `/health/ready`
-- [ ] Run production builds, tests, and live end-to-end checks before admitting users
+- Provision PostgreSQL/Supabase, Redis, Firebase and API/web runtimes.
+- Create a **private** Supabase bucket named `generated-reports`.
+- Set production secrets: `JWT_SECRET`, `PASSWORD_RESET_SECRET`, Firebase Admin credentials, Redis, Supabase and email credentials.
+- New database: run `npm run db:migrate:deploy`.
+- Existing `db push` database: back up, verify it matches the baseline, then mark `20260919000000_baseline` as applied with `prisma migrate resolve`. **Never run the baseline SQL on a populated database.**
+- Verify `/health` and `/health/ready`.
+- Run production builds, tests and live end-to-end checks before admitting users.
 
-> 💤 Render's free tier sleeps after 15 minutes of inactivity (30–60 s cold start). See `docs/RENDER_FREE_TIER_KEEPALIVE.md`.
+> Render's free tier sleeps after 15 minutes of inactivity (30–60 s cold start). See `docs/RENDER_FREE_TIER_KEEPALIVE.md`.
 
 ---
 
-## 📈 Project Status
+## Project Status
 
-```mermaid
-flowchart LR
-    subgraph DONE["✅ Completed"]
-        D1["Auth and RBAC"]
-        D2["OTP password reset"]
-        D3["Profiles and verification"]
-        D4["Drives and HR portal"]
-        D5["Eligibility and applications"]
-        D6["Notifications"]
-        D7["Analytics and reports"]
-        D8["Student settings"]
-        D9["Health and CI"]
-        D10["Vercel and Render deploy"]
-    end
-    subgraph WIP["🚧 In progress"]
-        W1["Integration and E2E coverage"]
-        W2["Monitoring, backups, alerting"]
-    end
-    subgraph TODO["⏳ Pending"]
-        P1["Multi-tenant isolation"]
-        P2["Firebase to PostgreSQL migration"]
-        P3["Deployed E2E testing"]
-        P4["Render keepalive automation"]
-    end
-    subgraph BLOCK["⛔ Blocked"]
-        B1["Mobile release<br/>APK toolchain · device QA · push credentials"]
-    end
-
-    style DONE fill:#dcfce7,stroke:#16a34a
-    style WIP fill:#fef3c7,stroke:#d97706
-    style TODO fill:#e0f2fe,stroke:#0284c7
-    style BLOCK fill:#fee2e2,stroke:#dc2626
-```
+Status below is as reported by the project maintainers.
 
 | Area | Status |
-|------|:------:|
-| Web application | ✅ Deployed |
-| API | ✅ Deployed |
-| Password reset and email | ✅ Operational |
-| Health monitoring | ✅ Live |
-| Automated tests | 🟡 8 API test files, E2E expanding |
-| Mobile app | ⚠️ Source and bundle verified, APK blocked |
-| Multi-tenancy | ❌ Not started |
+|------|--------|
+| Web application | Deployed |
+| API | Deployed |
+| Password reset and email | Operational |
+| Health monitoring | Live |
+| Auth and RBAC, profiles and verification, drives and HR portal, eligibility and applications, notifications, analytics and reports, student settings, health and CI | Completed |
+| Automated tests | In progress (8 API test files reported; E2E coverage expanding) |
+| Monitoring, backups, alerting | In progress |
+| Mobile app | Source and bundle verified; APK release blocked (APK toolchain, device QA, push credentials) |
+| Multi-tenant isolation | Not started |
+| Firebase to PostgreSQL migration | Pending |
+| Deployed E2E testing | Pending |
+| Render keepalive automation | Pending |
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 | Issue | Severity | Notes |
 |-------|:--------:|-------|
-| **No multi-tenant isolation** | 🔴 Critical for SaaS | Single-college design. Tenant scoping is needed across DB, storage, queues, and Socket.io before serving multiple colleges |
-| **Mobile release incomplete** | 🟠 High | Source, TypeScript, contract tests, and Android export pass; no APK or device-install claim is made |
-| **Render cold starts** | 🟡 Medium | 30–60 s first request after idle on the free tier |
-| **Large Excel chunk** | 🟡 Medium | ~949 KB in the web build; load spreadsheet features on demand |
-| **Limited test coverage** | 🟡 Medium | Broader auth, authorization, import, report, and E2E coverage needed |
-| **Dual Firebase / PostgreSQL** | 🟡 Medium | Firebase remains for Auth/FCM while PostgreSQL holds app data |
-| **SMTP dependency** | 🟢 Low | Production password reset depends on Brevo availability |
+| **No multi-tenant isolation** | Critical for SaaS | Single-college design. Tenant scoping is needed across DB, storage, queues and Socket.io before serving multiple colleges |
+| **Mobile release incomplete** | High | Source, TypeScript, contract tests and Android export pass; no APK or device-install claim is made |
+| **Render cold starts** | Medium | 30–60 s first request after idle on the free tier |
+| **Large Excel chunk** | Medium | About 949 KB in the web build; load spreadsheet features on demand |
+| **Limited test coverage** | Medium | Broader auth, authorization, import, report and E2E coverage needed |
+| **Dual Firebase / PostgreSQL** | Medium | Firebase remains for Auth/FCM while PostgreSQL holds app data |
+| **Email provider dependency** | Low | Production password reset depends on Brevo availability |
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 **Before changing code**
 
-1. Read `project_context.md` and `ARCHITECTURE.md`
-2. Check `apps/api/prisma/schema.prisma` before any database change
-3. Follow the controller → service → Prisma pattern and the feature-based layout in `apps/web/src/features/`
-4. Use Prisma for data access, Zod for validation, TanStack Query for fetching, and shadcn/ui for components
+1. Read `project_context.md` and `ARCHITECTURE.md`.
+2. Check `apps/api/prisma/schema.prisma` before any database change.
+3. Follow the controller → service → Prisma pattern and the feature-based layout in `apps/web/src/features/`.
+4. Use Prisma for data access, Zod for validation, TanStack Query for fetching and shadcn/ui for components.
 
 **After changing code**
 
@@ -1017,14 +733,12 @@ If the Prisma schema changed, create and review a migration (use `db:push` only 
 
 ---
 
-## 📄 License
+## Security
 
-Built as a capstone project for NMIMS University. Add license terms here if the repository is made public.
+See [`SECURITY.md`](SECURITY.md) for the security policy. Never commit real credentials; use `.env.local` (gitignored) and the provided `.env.example` template. The root `security:scan` script runs the repository's security audit script.
 
-<div align="center">
+---
 
-<br/>
+## License
 
-**PlacementX** · Made for NMIMS University 🎓
-
-</div>
+No `LICENSE` file is present in the repository root, so no license terms are granted at this time. This project was built as a capstone project for NMIMS University.
