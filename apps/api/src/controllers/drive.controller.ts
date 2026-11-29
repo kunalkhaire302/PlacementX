@@ -1,3 +1,4 @@
+import { driveWindow } from '../domain/placement.rules';
 import prisma from '../utils/prisma';
 import { Request, Response } from 'express';
 import { signDocuments } from '../services/student-document.service';
@@ -228,11 +229,14 @@ export const getDrives = async (req: any, res: any) => {
         drives.map(async (drive) => ({ drive, result: await checkEligibility(student, drive) }))
       );
       drives = evaluated
-        .filter(({ result }) => result.isEligible && !result.requiresReview)
+        .filter(({ drive, result }) =>
+          (result.isEligible && !result.requiresReview) ||
+          drive.applications.some((application) => application.studentId === student.id)
+        )
         .map(({ drive }) => drive);
     }
 
-    return res.status(200).json(drives);
+    return res.status(200).json(isStudent ? drives : drives.map(d=>({...d,window:driveWindow(d,d.applications.length)})));
   } catch (error: any) {
     console.error('Get drives error:', error);
     return res.status(500).json({ message: 'Internal server error', error: error.message });
@@ -320,8 +324,13 @@ export const getDriveById = async (req: any, res: any) => {
       const student = await prisma.studentProfile.findUnique({ where: { userId: req.user.id } });
       if (!student) return res.status(404).json({ message: 'Student profile not found' });
       const { checkEligibility } = await import('../services/eligibility.service');
-      const eligibility = await checkEligibility(student, drive);
-      if (!eligibility.isEligible || eligibility.requiresReview) {
+      const [eligibility, existingApplication] = await Promise.all([
+        checkEligibility(student, drive),
+        prisma.driveApplication.findUnique({
+          where: { driveId_studentId: { driveId: drive.id, studentId: student.id } },
+        }),
+      ]);
+      if ((!eligibility.isEligible || eligibility.requiresReview) && !existingApplication) {
         return res
           .status(403)
           .json({ message: 'You do not currently have access to this placement drive' });
